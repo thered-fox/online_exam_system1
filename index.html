@@ -1,0 +1,118 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div id="a1">
+        <table id="table">
+            <tr>
+                <td class="nav_btn"><button id="prev_btn" onclick="previous()">Previous</button></td>
+                <td><button onclick="show(0)">1</button></td>
+                <td><button onclick="show(1)">2</button></td>
+                <td><button onclick="show(2)">3</button></td>
+                <td><button onclick="show(3)">4</button></td>
+                <td><button onclick="show(4)">5</button></td>
+                <td><button onclick="show(5)">6</button></td>
+                <td><button onclick="show(6)">7</button></td>
+                <td><button onclick="show(7)">8</button></td>
+                <td><button onclick="show(8)">9</button></td>
+                <td><button onclick="show(9)">10</button></td>
+                <td class="nav_btn"><button id="next_btn" onclick="next()">Next</button></td>
+                <td class="t1"><p id="t1"></p></td>
+            </tr>
+        </table>
+        <p id="question"></p>
+        <p id="option1"></p>
+        <p id="option2"></p>
+        <p id="option3"></p>
+        <p id="option4"></p>
+        <p id="alert"></p>
+        <button onclick="answer()" id="ans_btn">Submit answer</button>
+        <button id="finish_btn" onClick="finish()">Finish</button>
+        </div>
+    </body>
+    <script>
+        let h = 1, m = 59, p,index,count=0;
+        p = setInterval(
+            function(){
+                document.getElementById("t1").innerHTML=h + ':' + m;
+                m--;
+                if(m==-1){
+                    m = 59;
+                    h--;
+                }
+                if(h==-1){
+                    clearInterval(p);
+                    document.getElementById("a").style.visibility='hidden';
+                }
+            },1000
+        )
+
+        let X=[
+            {Question:'<b>Question 1</b>:<br><br> Who is the Prime Minister Of India?', Option1:'Narendra Modi', Option2:'Rajeev Gandhi', Option3:'Sonia Gandhi', Option4:'Amit Shah', Answer:1},
+            {Question:'<b>Question 2</b>:<br><br> 22+42?', Option1:'234', Option2:'32', Option3:'54', Option4:'64', Answer:4},
+            {Question:'<b>Question 3</b>:<br><br> What is the chemical formula of water?', Option1:'H2', Option2:'H20', Option3:'O2', Option4:'NH3', Answer:2},
+            {Question:'<b>Question 4</b>:<br><br> Who is the home minister of India?', Option1:'Vishnu Deo Sai', Option2:'J. Sai Deepak', Option3:'Amit Shah', Option4:'Tejaswi Shurya', Answer:3},
+            {Question:'<b>Question 5</b>:<br><br> What is the capital of France?', Option1:'Berlin', Option2:'Madrid', Option3:'Paris', Option4:'Rome', Answer:3},
+            {Question:'<b>Question 6</b>:<br><br> Which planet is known as the Red Planet?', Option1:'Earth', Option2:'Mars', Option3:'Jupiter', Option4:'Venus', Answer:2},
+            {Question:'<b>Question 7</b>:<br><br> Who wrote "Hamlet"?', Option1:'Charles Dickens', Option2:'William Shakespeare', Option3:'Jane Austen', Option4:'Mark Twain', Answer:2},
+            {Question:'<b>Question 8</b>:<br><br> What is the largest ocean on Earth?', Option1:'Atlantic Ocean', Option2:'Indian Ocean', Option3:'Arctic Ocean', Option4:'Pacific Ocean', Answer:4},
+            {Question:'<b>Question 9</b>:<br><br> Which element has the chemical symbol "O"?', Option1:'Oxygen', Option2:'Gold', Option3:'Osmium', Option4:'Iron', Answer:1},
+            {Question:'<b>Question 10</b>:<br><br> How many continents are there?', Option1:'5', Option2:'6', Option3:'7', Option4:'8', Answer:3}
+           ]
+
+        function show(v){
+            index=v;
+            document.getElementById("question").innerHTML= X[v].Question;
+            document.getElementById("option1").innerHTML= "<input type=radio name=x id='a' value='1'>" + X[v].Option1;
+            document.getElementById("option2").innerHTML= "<input type=radio name=x id='b' value='2'>" + X[v].Option2;
+            document.getElementById("option3").innerHTML= "<input type=radio name=x id='c' value='3'>" + X[v].Option3;
+            document.getElementById("option4").innerHTML= "<input type=radio name=x id='d' value='4'>" + X[v].Option4;
+        }
+
+        function answer()
+        {
+            let ans;
+            if(document.getElementById("a").checked){
+               ans=document.getElementById("a").value;
+            }else if(document.getElementById("b").checked){ 
+                ans=document.getElementById("b").value;
+            }else if(document.getElementById("c").checked){ 
+                ans=document.getElementById("c").value;
+            }else if(document.getElementById("d").checked){ 
+                ans=document.getElementById("d").value;
+            }
+
+            if(ans==X[index].Answer){
+                document.getElementById("alert").innerHTML="Good Job!";
+                document.getElementById("alert").style.color='green';
+                document.getElementById("alert").style.fontWeight='600'
+                count++; 
+            }else{
+                document.getElementById("alert").innerHTML="Ullu ka patha!"; 
+                document.getElementById("alert").style.color='red'   
+            }
+            next();
+        }
+
+        function finish(){
+            document.getElementById("a1").style.visibility='hidden';
+            alert(count + " out of 10 correct");
+        }
+        function next()
+        {
+            if(index<9){
+                show(index+1)
+            }else{
+                show(0)
+            }
+        }
+        function previous(){
+            if(index>0){
+            show(index-1)
+            }else{
+                show(9)
+            }
+        }
+        </script>
+</html>
